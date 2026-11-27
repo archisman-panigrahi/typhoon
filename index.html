@@ -19,7 +19,7 @@
         }
 
         // Attach click event to buttons
-        $('.btn-ubuntu, .btn-windows, .btn-source').on('click', function (e) {
+        $('.btn-ubuntu, .btn-rpm, .btn-windows, .btn-source').on('click', function (e) {
           const sectionId = $(this).data('section');
           if (sectionId) {
             e.preventDefault();
@@ -49,9 +49,9 @@
         // Initialize the Windows link update on page load
         updateWindowsLink();
 
-        // Function to update Flatpak and .deb links and fetch the latest version
-        async function updateFlatpakLink() {
-          const $flatpakButton = $('.btn-rpm');
+        // Function to update RPM and .deb links and fetch the latest version
+        async function updateReleaseLinks() {
+          const $rpmTextLink = $('#rpm-text-link');
           const $debTextLinks = $('[id="deb-text-link"]'); // Select all elements with the ID 'deb-text-link'
           const $versionElement = $('#latest-version'); // Select the element to display the latest version
 
@@ -61,9 +61,9 @@
             const release = await response.json();
 
             // Update RPM link
-            const latestFlatpakUrl = release.assets.find(asset => asset.name.endsWith('.rpm'))?.browser_download_url;
-            if (latestFlatpakUrl) {
-              $flatpakButton.attr('href', latestFlatpakUrl);
+            const latestRpmUrl = release.assets.find(asset => asset.name.endsWith('.rpm'))?.browser_download_url;
+            if (latestRpmUrl) {
+              $rpmTextLink.attr('href', latestRpmUrl);
             }
 
             // Update .deb links
@@ -82,7 +82,7 @@
         }
 
         // Initialize the function on page load
-        updateFlatpakLink();
+        updateReleaseLinks();
       });
     </script>
   </head>
@@ -102,7 +102,7 @@
       <!-- Buttons to show installation instructions -->
       <div class="buttons">
         <a class="btn-ubuntu" data-section="ubuntu-instructions">Ubuntu/Mint (PPA/DEB)</a>
-        <a class="btn-rpm" href="">Fedora (RPM)</a>
+        <a class="btn-rpm" data-section="fedora-instructions">Fedora (COPR/RPM)</a>
         <a class="btn-flatpak" href="https://flathub.org/apps/io.github.archisman_panigrahi.typhoon">Flathub</a>
         <a class="btn-ubuntu" href="https://snapcraft.io/typhoon" style="background-color: #ff6c2e;">Snap Store</a>
         <a class="btn-ubuntu" style="background-color: #411e86;" data-section="other-gnu-linux-instructions">Other GNU/Linux</a>
@@ -124,6 +124,13 @@ sudo apt install typhoon</code></pre>
       Ubuntu 20.04: Use the .deb package.
       </div>
       
+      <div id="fedora-instructions" class="instructions" style="display: none;">
+        <h2>Fedora: Open a terminal and enable the <a href="https://copr.fedorainfracloud.org/coprs/apandada1/typhoon/" target="_blank">Typhoon COPR</a> to install Typhoon</h2>
+        <pre><code>sudo dnf copr enable apandada1/typhoon
+sudo dnf install typhoon</code></pre>
+        Alternatively, a prebuilt RPM is also available: <a id="rpm-text-link" href="https://github.com/archisman-panigrahi/typhoon/releases" target="_blank">download the latest .rpm installer</a> from GitHub Releases.
+      </div>
+
       <div id="other-gnu-linux-instructions" class="instructions" style="display: none;">
         <div style="text-align: center;">
           <a href="https://repology.org/project/typhoon/versions">
