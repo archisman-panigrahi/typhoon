@@ -56,7 +56,12 @@ For **Arch** based distros Typhoon is available on the [AUR](https://aur.archlin
 yay -S typhoon
 ```
 
-On **Fedora**, you can install the prebuild **.rpm** package on [GitHub releases](https://github.com/archisman-panigrahi/typhoon/releases).
+On **Fedora**, you can use our official [COPR](https://copr.fedorainfracloud.org/coprs/apandada1/typhoon/).
+```
+sudo dnf copr enable apandada1/typhoon
+sudo dnf install typhoon
+```
+You can also install the prebuild **.rpm** package on [GitHub releases](https://github.com/archisman-panigrahi/typhoon/releases).
 
 **Distro agnostic** packages: 
 Typhoon is available on [Flathub](https://flathub.org) and the [Snap Store](https://snapcraft.io/typhoon) (thanks to @soumyaDghosh).
